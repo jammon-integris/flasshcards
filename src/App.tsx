@@ -5,24 +5,27 @@ import { QuizPage } from "./pages/QuizPage";
 import { StatsPage } from "./pages/StatsPage";
 import { StudyPage } from "./pages/StudyPage";
 import { paths } from "./routes";
+import { StudySessionProvider } from "./state/StudySession";
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path={paths.home} element={<HomePage />} />
-        <Route
-          path={paths.study}
-          element={<CategorySelectionPage mode="study" />}
-        />
-        <Route path={paths.studyCategory} element={<StudyPage />} />
-        <Route
-          path={paths.quiz}
-          element={<CategorySelectionPage mode="quiz" />}
-        />
-        <Route path={paths.quizCategory} element={<QuizPage />} />
-        <Route path={paths.stats} element={<StatsPage />} />
-      </Routes>
-    </BrowserRouter>
+    <StudySessionProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path={paths.home} element={<HomePage />} />
+          <Route
+            path={paths.study}
+            element={<CategorySelectionPage mode="study" />}
+          />
+          <Route path={paths.studyCategory} element={<StudyPage />} />
+          <Route
+            path={paths.quiz}
+            element={<CategorySelectionPage mode="quiz" />}
+          />
+          <Route path={paths.quizCategory} element={<QuizPage />} />
+          <Route path={paths.stats} element={<StatsPage />} />
+        </Routes>
+      </BrowserRouter>
+    </StudySessionProvider>
   );
 }

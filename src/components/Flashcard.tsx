@@ -1,18 +1,17 @@
-import { useState } from "react";
 import type { Card } from "../data/flashcards";
 
 interface FlashcardProps {
   card: Card;
+  flipped: boolean;
+  onFlip: () => void;
 }
 
-export function Flashcard({ card }: FlashcardProps) {
-  const [flipped, setFlipped] = useState(false);
-
+export function Flashcard({ card, flipped, onFlip }: FlashcardProps) {
   return (
     <button
       type="button"
       className={flipped ? "flashcard is-flipped" : "flashcard"}
-      onClick={() => setFlipped((current) => !current)}
+      onClick={onFlip}
       aria-pressed={flipped}
     >
       <span className="flashcard-inner">

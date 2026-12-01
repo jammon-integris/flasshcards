@@ -52,6 +52,8 @@ test.describe("study mode", () => {
         page.getByRole("heading", { name: category.label }),
       ).toBeVisible();
       await expect(page.getByRole("button")).toHaveCount(1);
+      await expect(page.getByRole("button", { name: "✅ Right" })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "❌ Wrong" })).toHaveCount(0);
 
       const front = page.getByRole("button", {
         name: `Spanish ${card.spanish}`,
@@ -71,6 +73,8 @@ test.describe("study mode", () => {
       await expect(back).toHaveAttribute("aria-pressed", "true");
       await expect(page.locator(".flashcard")).toHaveClass(/is-flipped/);
       await expect(page.getByText(card.english)).toBeVisible();
+      await expect(page.getByRole("button", { name: "✅ Right" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "❌ Wrong" })).toBeVisible();
       await expect.poll(() => cardRotationY(page)).toBeCloseTo(180, 0);
 
       await back.click();
@@ -78,6 +82,7 @@ test.describe("study mode", () => {
       await expect(
         page.getByRole("button", { name: `Spanish ${card.spanish}` }),
       ).toBeVisible();
+      await expect(page.getByRole("button", { name: "✅ Right" })).toHaveCount(0);
       await expect(page.locator(".flashcard")).not.toHaveClass(/is-flipped/);
       await expect.poll(() => cardRotationY(page)).toBeCloseTo(0, 0);
     });
@@ -99,6 +104,49 @@ test.describe("study mode", () => {
       page.getByRole("heading", { name: "Unknown category" }),
     ).toBeVisible();
     await expect(page.getByRole("button")).toHaveCount(0);
+  });
+
+  test("reviews every card and keeps the wrong ones", async ({ page }) => {
+    const cards = cardsInCategory("animals");
+    const wrongSpanish = new Set([cards[1].spanish, cards[3].spanish]);
+
+    await page.goto("/study/animals");
+
+    for (const [index, card] of cards.entries()) {
+      await expect(page.getByText(`Card ${index + 1} of ${cards.length}`)).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: `Spanish ${card.spanish}` }),
+      ).toBeVisible();
+      await expect(page.getByRole("button", { name: "✅ Right" })).toHaveCount(0);
+
+      await page.getByRole("button", { name: `Spanish ${card.spanish}` }).click();
+      const result = wrongSpanish.has(card.spanish) ? "❌ Wrong" : "✅ Right";
+      await page.getByRole("button", { name: result }).click();
+    }
+
+    await expect(page.getByText("You reviewed every card in this category.")).toBeVisible();
+    const missed = page.getByRole("list", { name: "Wrong cards" });
+    await expect(missed.getByRole("listitem")).toHaveText([
+      cards[1].spanish,
+      cards[3].spanish,
+    ]);
+
+    await page.getByRole("link", { name: "Back to categories" }).click();
+    await page.getByRole("link", { name: "Back to home" }).click();
+    await page.getByRole("link", { name: /Study Mode/ }).click();
+    await page.getByRole("link", { name: "Animals", exact: true }).click();
+    await page.getByRole("button", { name: `Spanish ${cards[0].spanish}` }).click();
+    await page.getByRole("button", { name: "✅ Right" }).click();
+    await page.getByRole("button", { name: `Spanish ${cards[1].spanish}` }).click();
+    await page.getByRole("button", { name: "✅ Right" }).click();
+    await page.getByRole("button", { name: `Spanish ${cards[2].spanish}` }).click();
+    await page.getByRole("button", { name: "✅ Right" }).click();
+    await page.getByRole("button", { name: `Spanish ${cards[3].spanish}` }).click();
+    await page.getByRole("button", { name: "✅ Right" }).click();
+
+    await expect(
+      page.getByRole("list", { name: "Wrong cards" }).getByRole("listitem"),
+    ).toHaveText([cards[1].spanish, cards[3].spanish]);
   });
 
   test("returns from a card to the category list and then home", async ({
