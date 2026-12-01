@@ -1,13 +1,13 @@
-import { Link } from "react-router-dom";
+import { BackLink } from "../components/BackLink";
+import { Page } from "../components/Page";
+import { paths } from "../routes";
 
 export function StatsPage() {
   return (
-    <main className="app-shell">
-      <Link className="back-link" to="/">
-        Back to home
-      </Link>
+    <Page>
+      <BackLink to={paths.home}>Back to home</BackLink>
       <h1>Statistics</h1>
       <p className="lede">Your study stats will show up here.</p>
-    </main>
+    </Page>
   );
 }

@@ -1,23 +1,27 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { HomePage } from "./pages/HomePage";
 import { CategorySelectionPage } from "./pages/CategorySelectionPage";
+import { HomePage } from "./pages/HomePage";
 import { QuizPage } from "./pages/QuizPage";
 import { StatsPage } from "./pages/StatsPage";
 import { StudyPage } from "./pages/StudyPage";
+import { paths } from "./routes";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path={paths.home} element={<HomePage />} />
         <Route
-          path="/study"
+          path={paths.study}
           element={<CategorySelectionPage mode="study" />}
         />
-        <Route path="/study/:category" element={<StudyPage />} />
-        <Route path="/quiz" element={<CategorySelectionPage mode="quiz" />} />
-        <Route path="/quiz/:category" element={<QuizPage />} />
-        <Route path="/stats" element={<StatsPage />} />
+        <Route path={paths.studyCategory} element={<StudyPage />} />
+        <Route
+          path={paths.quiz}
+          element={<CategorySelectionPage mode="quiz" />}
+        />
+        <Route path={paths.quizCategory} element={<QuizPage />} />
+        <Route path={paths.stats} element={<StatsPage />} />
       </Routes>
     </BrowserRouter>
   );

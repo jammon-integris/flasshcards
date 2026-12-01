@@ -1,0 +1,19 @@
+---
+description: Comment key parts of the code so the intent is clear
+alwaysApply: true
+---
+
+# Comments
+
+- Key parts of the code should have comments explaining what the code does.
+- Comment the non-obvious step. Skip comments that only restate the next line.
+
+```tsx
+// ❌ BAD — restates the code
+// Increment the index
+setIndex(index + 1);
+
+// ✅ GOOD — explains why this step exists
+// Keep missed cards so Redo mode can replay only this session's wrong answers.
+const wrongCards = cards.filter((card) => card.markedWrong);
+```

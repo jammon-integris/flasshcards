@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { Flashcard as FlashcardData } from "../data/flashcards";
+import type { Card } from "../data/flashcards";
 
 interface FlashcardProps {
-  card: FlashcardData;
+  card: Card;
 }
 
 export function Flashcard({ card }: FlashcardProps) {
@@ -11,11 +11,12 @@ export function Flashcard({ card }: FlashcardProps) {
   return (
     <button
       type="button"
-      className={`flashcard${flipped ? " is-flipped" : ""}`}
+      className={flipped ? "flashcard is-flipped" : "flashcard"}
       onClick={() => setFlipped((current) => !current)}
       aria-pressed={flipped}
     >
       <span className="flashcard-inner">
+        {/* Hide the face that is turned away so the button name matches the visible side. */}
         <span className="flashcard-face flashcard-front" aria-hidden={flipped}>
           <span className="flashcard-label">Spanish</span>
           <span className="flashcard-word">{card.spanish}</span>
