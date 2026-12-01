@@ -1,8 +1,11 @@
 import { ModeLink } from "../components/ModeLink";
 import { Page } from "../components/Page";
 import { paths } from "../routes";
+import { useStudySession } from "../state/StudySession";
 
 export function HomePage() {
+  const { wrongCards, clearWrongCards } = useStudySession();
+
   return (
     <Page>
       <p className="eyebrow">Spanish vocabulary</p>
@@ -28,6 +31,15 @@ export function HomePage() {
           description="See how many cards you have studied."
         />
       </nav>
+      {wrongCards.length > 0 ? (
+        <button
+          type="button"
+          className="answer-button home-clear"
+          onClick={clearWrongCards}
+        >
+          Clear wrong cards
+        </button>
+      ) : null}
     </Page>
   );
 }

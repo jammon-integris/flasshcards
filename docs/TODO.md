@@ -43,53 +43,53 @@
 
 ## 🟡 Phase 3: Redo Mode (Repeat Wrong Cards)
 
-- [ ] Add "Redo Wrong Cards" button on Home or Study end screen  
+- [x] Add "Redo Wrong Cards" button on Home or Study end screen  
   ✅ *Acceptance Criteria:* Button appears after study session ends (if there were wrong cards); clicking it starts a redo session.
 
-- [ ] Show only previously failed cards in redo session  
+- [x] Show only previously failed cards in redo session  
   ✅ *Acceptance Criteria:* Flashcard component is reused but only displays cards marked wrong in the previous round.
 
-- [ ] Allow resetting of the "wrong" list  
+- [x] Allow resetting of the "wrong" list  
   ✅ *Acceptance Criteria:* User can clear the list of wrong cards from a button or settings section.
 
 ## 🟡 Phase 4: Quiz Mode
 
-- [ ] Build `QuizSelectionPage` to pick a category and quiz type  
+- [x] Build `QuizSelectionPage` to pick a category and quiz type  
   ✅ *Acceptance Criteria:* Page shows quiz types (Multiple Choice, Fill in the Blank) and categories to start the quiz.
 
-- [ ] Implement Multiple Choice Quiz:
-  - [ ] Display Spanish word  
+- [x] Implement Multiple Choice Quiz:
+  - [x] Display Spanish word  
     ✅ *Acceptance Criteria:* Spanish word is clearly shown at the top.
-  - [ ] Show 4 English options (1 correct, 3 distractors from static data)  
+  - [x] Show 4 English options (1 correct, 3 distractors from static data)  
     ✅ *Acceptance Criteria:* Exactly 4 options are shown; one matches the correct answer from the flashcard data.
-  - [ ] Feedback on correct/incorrect selection  
+  - [x] Feedback on correct/incorrect selection  
     ✅ *Acceptance Criteria:* User is informed immediately whether their choice was right or wrong.
 
-- [ ] Implement Fill-in-the-Blank Quiz:
-  - [ ] Display Spanish word  
+- [x] Implement Fill-in-the-Blank Quiz:
+  - [x] Display Spanish word  
     ✅ *Acceptance Criteria:* Spanish word is visible as the prompt.
-  - [ ] Input field for English word  
+  - [x] Input field for English word  
     ✅ *Acceptance Criteria:* User can type the English translation in a text box.
-  - [ ] Case-insensitive comparison  
+  - [x] Case-insensitive comparison  
     ✅ *Acceptance Criteria:* Input is considered correct regardless of letter casing.
-  - [ ] Show if answer is correct or not  
+  - [x] Show if answer is correct or not  
     ✅ *Acceptance Criteria:* App gives clear feedback (e.g., "Correct!" or "Wrong — the answer was: ...").
 
 ## 🔴 Phase 5: Statistics Tracking
 
-- [ ] Track number of cards studied per category  
+- [x] Track number of cards studied per category  
   ✅ *Acceptance Criteria:* Every time a card is studied, it is counted and stored in the app's state per category.
 
-- [ ] Track number of correct vs. incorrect responses  
+- [x] Track number of correct vs. incorrect responses  
   ✅ *Acceptance Criteria:* Study and quiz sessions increment the respective counts for correct/wrong answers.
 
-- [ ] Store data in `localStorage` (or memory if persistence isn't needed)  
+- [x] Store data in `localStorage` (or memory if persistence isn't needed)  
   ✅ *Acceptance Criteria:* Stats persist even after browser refresh (if using localStorage); otherwise, reset with refresh.
 
-- [ ] Create `StatsPage` to display:
-  - [ ] Total cards studied  
+- [x] Create `StatsPage` to display:
+  - [x] Total cards studied  
     ✅ *Acceptance Criteria:* Shows a total count of studied cards across all categories.
-  - [ ] Number/percentage correct  
+  - [x] Number/percentage correct  
     ✅ *Acceptance Criteria:* Displays total correct, incorrect, and overall accuracy %.
-  - [ ] Breakdown by category  
+  - [x] Breakdown by category  
     ✅ *Acceptance Criteria:* Stats are grouped and labeled by category (e.g., Animals: 80% correct).

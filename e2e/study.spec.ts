@@ -149,6 +149,32 @@ test.describe("study mode", () => {
     ).toHaveText([cards[1].spanish, cards[3].spanish]);
   });
 
+  test("redoes only missed cards and can clear them", async ({ page }) => {
+    const cards = cardsInCategory("food");
+
+    await page.goto("/study/food");
+    for (const card of cards) {
+      await page.getByRole("button", { name: `Spanish ${card.spanish}` }).click();
+      const result = card === cards[0] ? "❌ Wrong" : "✅ Right";
+      await page.getByRole("button", { name: result }).click();
+    }
+
+    await page.getByRole("button", { name: "Redo Wrong Cards" }).click();
+    await expect(page.getByText("Redo. Card 1 of 1.")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: `Spanish ${cards[0].spanish}` }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: `Spanish ${cards[1].spanish}` }),
+    ).toHaveCount(0);
+
+    await page.getByRole("link", { name: "Back to categories" }).click();
+    await page.getByRole("link", { name: "Back to home" }).click();
+    await expect(page.getByRole("button", { name: "Clear wrong cards" })).toBeVisible();
+    await page.getByRole("button", { name: "Clear wrong cards" }).click();
+    await expect(page.getByRole("button", { name: "Clear wrong cards" })).toHaveCount(0);
+  });
+
   test("returns from a card to the category list and then home", async ({
     page,
   }) => {

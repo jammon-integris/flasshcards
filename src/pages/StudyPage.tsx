@@ -4,6 +4,7 @@ import { CategoryScreen } from "../components/CategoryScreen";
 import { Flashcard } from "../components/Flashcard";
 import {
   cardsInCategory,
+  type Card,
   type CategoryDetails,
 } from "../data/flashcards";
 import { useStudySession } from "../state/StudySession";
@@ -19,10 +20,12 @@ export function StudyPage() {
 }
 
 function StudySession({ category }: { category: CategoryDetails }) {
-  const cards = cardsInCategory(category.id);
-  const { wrongCards, recordWrong } = useStudySession();
+  const studyCards = cardsInCategory(category.id);
+  const { wrongCards, recordAnswer, clearWrongCards } = useStudySession();
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [redoCards, setRedoCards] = useState<Card[] | null>(null);
+  const cards = redoCards ?? studyCards;
   const card = cards[index];
   const missed = wrongCards.filter((item) => item.category === category.id);
 
@@ -40,22 +43,47 @@ function StudySession({ category }: { category: CategoryDetails }) {
             ))}
           </ul>
         )}
+        {missed.length > 0 ? (
+          <div className="answer-actions">
+            <button
+              type="button"
+              className="answer-button"
+              onClick={() => {
+                setRedoCards(missed);
+                setIndex(0);
+                setFlipped(false);
+              }}
+            >
+              Redo Wrong Cards
+            </button>
+            <button
+              type="button"
+              className="answer-button answer-button-wrong"
+              onClick={() => {
+                clearWrongCards();
+                setRedoCards(null);
+              }}
+            >
+              Clear wrong cards
+            </button>
+          </div>
+        ) : null}
       </>
     );
   }
 
   function mark(result: "right" | "wrong") {
-    if (result === "wrong") {
-      recordWrong(card);
-    }
+    recordAnswer(card, result, "study");
     setFlipped(false);
     setIndex((current) => current + 1);
   }
 
+  const round = redoCards ? "Redo. " : "";
+
   return (
     <>
       <p className="lede">
-        Card {index + 1} of {cards.length}. Click the card to flip it.
+        {round}Card {index + 1} of {cards.length}. Click the card to flip it.
       </p>
       <Flashcard
         card={card}
